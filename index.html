@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jivitesh ♡</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #E9DDCC;
+            color: #705443;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #BC8874;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #705443;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 15px 45px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            padding: 25px 6%;
+        }
+
+        .card {
+            background: #FFF9F0;
+            border: 1px solid #BC8874;
+            border-radius: 12px;
+            padding: 28px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 3px 5px 10px #70544320;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 3px 8px 15px #70544335;
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .surprise {
+            text-align: center;
+            padding: 55px 15px;
+        }
+
+        .surprise button {
+            background: #705443;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #FFF9F0;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .modal-content button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: #705443;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            header {
+                padding: 18px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">For Jivitesh ♡</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#features">Explore</a>
+        <a href="#surprise">Surprise</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Happy Birthday ♡</h1>
+
+    <h2>To my bestest friend!</h2>
+
+    <br>
+
+    <p>
+        Another year, another chapter of our crazy,
+        wonderful friendship...
+        <br>
+        Let's dive into all the memories, laughs and surprises!
+    </p>
+</section>
+
+<section class="features" id="features">
+
+    <div class="card" onclick="openFeature('Our Memories')">
+        <div class="icon">📸</div>
+        <h3>Our Memories</h3>
+        <p>A little trip down memory lane...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('When Did This All Start?')">
+        <div class="icon">♾️</div>
+        <h3>When Did This All Start?</h3>
+        <p>A journey through our friendship...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('A Letter Just for You')">
+        <div class="icon">💌</div>
+        <h3>A Letter Just for You</h3>
+        <p>Some thoughts straight from my heart...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Our Unfiltered Moments')">
+        <div class="icon">😂</div>
+        <h3>Our Unfiltered Moments</h3>
+        <p>Because not everything is serious!</p>
+    </div>
+
+    <div class="card" onclick="openFeature('The Friendship Awards')">
+        <div class="icon">🏆</div>
+        <h3>The Friendship Awards</h3>
+        <p>For all the little and big reasons...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Our Soundtrack')">
+        <div class="icon">🎵</div>
+        <h3>Our Soundtrack</h3>
+        <p>Songs for our story...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('How Well Do You Know Me?')">
+        <div class="icon">🧠</div>
+        <h3>How Well Do You Know Me?</h3>
+        <p>Let's find out!</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Things I Appreciate About You')">
+        <div class="icon">⭐</div>
+        <h3>Things I Appreciate About You</h3>
+        <p>A few reasons why you're amazing...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Open When...')">
+        <div class="icon">🎁</div>
+        <h3>Open When...</h3>
+        <p>For every mood, every moment...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Our Friendship Map')">
+        <div class="icon">🗺️</div>
+        <h3>Our Friendship Map</h3>
+        <p>Places that hold memories...</p>
+    </div>
+
+    <div class="card" onclick="openFeature('Birthday Cake Surprise')">
+        <div class="icon">🎂</div>
+        <h3>Birthday Cake Surprise</h3>
+        <p>A little birthday magic...</p>
+    </div>
+
+</section>
+
+<section class="surprise" id="surprise">
+    <h2>And of course...</h2>
+    <h1>A Little Birthday Surprise ♡</h1>
+    <button onclick="openFeature('Birthday Cake Surprise')">
+        Let's Celebrate! →
+    </button>
+</section>
+
+<footer>
+    Here's to more memories, more madness,
+    <br>
+    and a friendship that lasts forever ♡
+</footer>
+
+<div class="modal" id="featureModal">
+    <div class="modal-content">
+        <h2 id="featureTitle"></h2>
+        <p style="margin-top:15px;">
+            Something special is waiting here...
+        </p>
+        <button onclick="closeFeature()">Close</button>
+    </div>
+</div>
+
+<script>
+    function openFeature(name) {
+        document.getElementById("featureTitle").innerText = name;
+        document.getElementById("featureModal").style.display = "flex";
+    }
+
+    function closeFeature() {
+        document.getElementById("featureModal").style.display = "none";
+    }
+
+    document.getElementById("featureModal").addEventListener("click", function(e) {
+        if (e.target === this) {
+            closeFeature();
+        }
+    });
+</script>
+
+</body>
+</html>
