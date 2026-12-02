@@ -84,9 +84,34 @@ nav a:hover {
 
 .hero h1 {
     color: var(--burgundy);
-    font-size: clamp(38px, 6vw, 65px);
-    font-style: italic;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.happy-text {
+    font-family: cursive;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: normal;
+}
+
+.to-my-text {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    color: var(--brown);
+}
+
+.bestfriend-text {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--burgundy);
+    text-transform: uppercase;
 }
 
 .hero p {
@@ -430,7 +455,11 @@ footer {
 
 <section class="hero" id="home">
 
-    <h1>Happy birthday to my bestest friend. ♡</h1>
+    <h1 class="birthday-heading">
+        <span class="happy-text">Happy Birthday</span>
+        <span class="to-my-text">to my</span>
+        <span class="bestfriend-text">BESTEST FRIEND!</span>
+    </h1>
 
     <p>
         Another year, another collection of memories,
