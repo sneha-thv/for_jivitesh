@@ -165,6 +165,37 @@
                 padding: 18px 4%;
             }
         }
+        .memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.memory-photo {
+    background: #FFF9F0;
+    padding: 12px;
+    border: 1px solid #BC8874;
+    box-shadow: 3px 4px 10px rgba(0,0,0,0.12);
+    transform: rotate(-2deg);
+}
+
+.memory-photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.memory-photo p {
+    color: #705443;
+    text-align: center;
+    font-family: cursive;
+    margin-top: 12px;
+}
     </style>
 </head>
 
@@ -197,7 +228,7 @@
 
 <section class="features" id="features">
 
-    <div class="card" onclick="openFeature('Our Memories')">
+   <div class="card" onclick="openFeature('Our Memories')">
         <div class="icon">📸</div>
         <h3>Our Memories</h3>
         <p>A little trip down memory lane...</p>
@@ -282,6 +313,7 @@
 <div class="modal" id="featureModal">
     <div class="modal-content">
         <h2 id="featureTitle"></h2>
+        <div id="featureContent"></div>
         <p style="margin-top:15px;">
             Something special is waiting here...
         </p>
@@ -290,14 +322,40 @@
 </div>
 
 <script>
-    function openFeature(name) {
-        document.getElementById("featureTitle").innerText = name;
-        document.getElementById("featureModal").style.display = "flex";
+function openFeature(name) {
+    document.getElementById("featureTitle").innerText = name;
+
+    const content = document.getElementById("featureContent");
+
+    if (name === "Our Memories") {
+        content.innerHTML = `
+            <div class="memory-gallery">
+                <div class="memory-photo">
+                    <img src="https://placehold.co/400x300/E9DDCC/705443?text=Memory+1" alt="Memory 1">
+                    <p>One of our favourite moments ♡</p>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="https://placehold.co/400x300/BC8874/FFF9F0?text=Memory+2" alt="Memory 2">
+                    <p>A moment worth remembering ✨</p>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="https://placehold.co/400x300/705443/FFF9F0?text=Memory+3" alt="Memory 3">
+                    <p>And the memories keep growing...</p>
+                </div>
+            </div>
+        `;
+    } else {
+        content.innerHTML = "<p>Something special is being prepared for you! ♡</p>";
     }
 
-    function closeFeature() {
-        document.getElementById("featureModal").style.display = "none";
-    }
+    document.getElementById("featureModal").style.display = "flex";
+}
+
+function closeFeature() {
+    document.getElementById("featureModal").style.display = "none";
+}
 
     document.getElementById("featureModal").addEventListener("click", function(e) {
         if (e.target === this) {
